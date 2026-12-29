@@ -1,0 +1,6 @@
+{
+  "name": "DSA Journey",
+  "description": "My Placement Companion: daily streak tracker, personalized timetable, Asia/Kolkata reminders, anti-procrastination focus mode, AI DSA mentor (English & Tamil), roadmap, confusion notebook, and weekly analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

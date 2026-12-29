@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personalized placement companion profile and preferences for a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Student display name." },
+        "timezone": { "type": "string", "description": "IANA timezone ID, default Asia/Kolkata." },
+        "placementDate": { "type": "string", "description": "Target placement start date (YYYY-MM-DD)." },
+        "currentTopicId": { "type": "string", "description": "Active DSA roadmap topic ID." },
+        "lightStudyMode": { "type": "boolean", "description": "Whether busy-day light-study mode is active." },
+        "mentorLanguage": { "type": "string", "enum": ["ENGLISH", "TAMIL"], "description": "Preferred AI mentor language." },
+        "darkThemeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"], "description": "App theme mode preference." },
+        "internshipStartTime": { "type": "string", "description": "Internship start time (HH:mm)." },
+        "internshipEndTime": { "type": "string", "description": "Internship end time (HH:mm)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "timezone", "placementDate", "currentTopicId", "lightStudyMode", "mentorLanguage", "darkThemeMode", "internshipStartTime", "internshipEndTime", "createdAt", "updatedAt"]
+    },
+    "DailyPracticeLog": {
+      "title": "DailyPracticeLog",
+      "description": "Single manually submitted daily practice log keyed by YYYY-MM-DD in user timezone; drives strict streak calculation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "YYYY-MM-DD matching document ID." },
+        "minutesSpent": { "type": "integer" },
+        "problemsCount": { "type": "integer" },
+        "independentCount": { "type": "integer" },
+        "hintsCount": { "type": "integer" },
+        "assistedCount": { "type": "integer" },
+        "approachSummary": { "type": "string", "description": "Genuine recorded approach or learning reflection." },
+        "keyTakeaway": { "type": "string" },
+        "minimalMode": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp validating submission time." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "dateKey", "minutesSpent", "problemsCount", "independentCount", "hintsCount", "assistedCount", "approachSummary", "keyTakeaway", "minimalMode", "createdAt", "updatedAt"]
+    },
+    "TrackedProblem": {
+      "title": "TrackedProblem",
+      "description": "LeetCode problem practice record including C++ code, approach, mistakes, learning, and spaced revision date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "leetcodeNumber": { "type": "integer" },
+        "url": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["EASY", "MEDIUM", "HARD"] },
+        "topic": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "timeSpentMinutes": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ATTEMPTED", "SOLVED_INDEPENDENTLY", "SOLVED_WITH_HINTS", "SOLVED_WITH_ASSISTANCE", "NEEDS_REVISION"] },
+        "cppCode": { "type": "string" },
+        "initialApproach": { "type": "string" },
+        "mistakesMade": { "type": "string" },
+        "conceptsLearned": { "type": "string" },
+        "personalNotes": { "type": "string" },
+        "revisionDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "leetcodeNumber", "url", "difficulty", "topic", "dateKey", "timeSpentMinutes", "status", "cppCode", "initialApproach", "mistakesMade", "conceptsLearned", "personalNotes", "revisionDate", "createdAt", "updatedAt"]
+    },
+    "TimetableBlock": {
+      "title": "TimetableBlock",
+      "description": "Customizable weekday or weekend schedule block.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "scheduleType": { "type": "string", "enum": ["WEEKDAY", "WEEKEND"] },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["DSA", "CLASS", "INTERNSHIP", "REVISION", "ROUTINE", "REST"] },
+        "startMinutes": { "type": "integer" },
+        "endMinutes": { "type": "integer" },
+        "lightStudyMinutes": { "type": "integer" },
+        "completedToday": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "scheduleType", "title", "category", "startMinutes", "endMinutes", "lightStudyMinutes", "completedToday", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "ReminderItem": {
+      "title": "ReminderItem",
+      "description": "Configurable daily Asia/Kolkata notification schedule.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "message": { "type": "string" },
+        "hour": { "type": "integer" },
+        "minute": { "type": "integer" },
+        "enabled": { "type": "boolean" },
+        "snoozedUntilEpochMs": { "type": "integer" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "label", "message", "hour", "minute", "enabled", "snoozedUntilEpochMs", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "ConfusionNote": {
+      "title": "ConfusionNote",
+      "description": "Entry in My Confusion Notebook with spaced repetition stage (1, 3, 7, 14 days).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "noteType": { "type": "string", "enum": ["CONCEPT", "PATTERN_MIXUP", "UNSOLVED_PROBLEM", "QUESTION"] },
+        "confusingWith": { "type": "string" },
+        "description": { "type": "string" },
+        "understandingLevel": { "type": "string", "enum": ["FUZZY", "LEARNING", "CLEAR"] },
+        "nextRevisionDate": { "type": "string" },
+        "revisionStage": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "noteType", "confusingWith", "description", "understandingLevel", "nextRevisionDate", "revisionStage", "createdAt", "updatedAt"]
+    },
+    "RoadmapTopicProgress": {
+      "title": "RoadmapTopicProgress",
+      "description": "Per-topic roadmap learning progress and revision notes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "topicId": { "type": "string" },
+        "status": { "type": "string", "enum": ["NOT_STARTED", "IN_PROGRESS", "REVISITING", "COMPLETED"] },
+        "completedProblems": { "type": "array" },
+        "revisionDone": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "topicId", "status", "completedProblems", "revisionDone", "notes", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Authenticated user's profile and study preferences."
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": { "$ref": "DailyPracticeLog" },
+      "description": "Manually submitted daily DSA practice logs keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/problems/{problemId}": {
+      "schema": { "$ref": "TrackedProblem" },
+      "description": "User's tracked LeetCode problems and notes."
+    },
+    "/users/{userId}/timetable/{blockId}": {
+      "schema": { "$ref": "TimetableBlock" },
+      "description": "User's weekday and weekend timetable blocks."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "ReminderItem" },
+      "description": "User's Asia/Kolkata smart reminder schedules."
+    },
+    "/users/{userId}/confusionNotes/{noteId}": {
+      "schema": { "$ref": "ConfusionNote" },
+      "description": "User's confusion notebook entries and spaced revision schedule."
+    },
+    "/users/{userId}/roadmapProgress/{topicId}": {
+      "schema": { "$ref": "RoadmapTopicProgress" },
+      "description": "User's progress on DSA roadmap topics."
+    }
+  }
+}
